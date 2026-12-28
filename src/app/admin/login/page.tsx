@@ -35,41 +35,54 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
   const nextValue = typeof next === "string" ? next : "";
 
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-16">
-      <h1 className="text-2xl font-bold">Acceso al panel</h1>
-      <p className="mt-2 text-sm text-neutral-600">
-        Ingresa la contraseña de la cooperativa para administrar los
-        desembarques, vuelos, especies y pedidos.
-      </p>
-
-      <form action={loginAction} className="mt-8 flex flex-col gap-4">
-        <input type="hidden" name="next" value={nextValue} />
-        <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="text-sm font-medium">
-            Contraseña
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            aria-describedby={error ? "login-error" : undefined}
-            className="rounded-md border border-neutral-400 bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-          />
-        </div>
-        {error ? (
-          <p id="login-error" role="alert" className="text-sm text-red-800">
-            Contraseña incorrecta.
+    <main className="mx-auto flex w-full max-w-md flex-col px-5 py-16 sm:px-6">
+      <div className="border-2 border-[var(--pacific-deep)] bg-[var(--surface-card)] p-1 shadow-sm">
+        <div className="border border-[var(--border-rule)] p-6 sm:p-8">
+          <h1 className="text-2xl font-bold text-[var(--pacific-deep)]">
+            Acceso al panel
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--pacific-muted)]">
+            Ingresa la contraseña de la cooperativa para administrar los
+            desembarques, vuelos, especies y pedidos.
           </p>
-        ) : null}
-        <button
-          type="submit"
-          className="rounded-md bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          Entrar
-        </button>
-      </form>
+
+          <form action={loginAction} className="mt-6 flex flex-col gap-4">
+            <input type="hidden" name="next" value={nextValue} />
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="password"
+                className="text-sm font-semibold text-[var(--pacific-ink)]"
+              >
+                Contraseña
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                aria-describedby={error ? "login-error" : undefined}
+                className="rounded-sm border border-[var(--border-rule)] bg-white px-3 py-2 text-[var(--pacific-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
+              />
+            </div>
+            {error ? (
+              <p
+                id="login-error"
+                role="alert"
+                className="rounded-sm border border-[var(--vermilion-border)] bg-[var(--vermilion-soft)] px-3 py-2 text-sm font-medium text-[var(--vermilion-text)]"
+              >
+                Contraseña incorrecta.
+              </p>
+            ) : null}
+            <button
+              type="submit"
+              className="rounded-sm bg-[var(--pacific-deep)] px-4 py-2.5 text-sm font-semibold text-[var(--pacific-on-dark)] transition-coastal hover:bg-[var(--pacific-abyss)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
+            >
+              Entrar
+            </button>
+          </form>
+        </div>
+      </div>
     </main>
   );
 }

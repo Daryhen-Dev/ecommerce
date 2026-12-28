@@ -56,12 +56,12 @@ function RateStatusBadge({ status }: { status: TaxRateStatus }) {
   const label = taxRateStatusLabel(status);
   const tone =
     status === "IN_FORCE"
-      ? "border-green-700 bg-green-100 text-green-950"
+      ? "border-[var(--kelp-border)] bg-[var(--kelp-soft)] text-[var(--kelp-text)]"
       : status === "SCHEDULED"
-        ? "border-blue-700 bg-blue-100 text-blue-950"
-        : "border-neutral-500 bg-neutral-100 text-neutral-800";
+        ? "border-[var(--scheduled-border)] bg-[var(--scheduled-soft)] text-[var(--scheduled-text)]"
+        : "border-[var(--border-rule)] bg-[var(--surface-sand)] text-[var(--pacific-muted)]";
   return (
-    <span className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${tone}`}>
+    <span className={`inline-block rounded-sm border px-2 py-0.5 font-mono text-xs font-semibold ${tone}`}>
       {label}
     </span>
   );
@@ -81,19 +81,22 @@ export default async function AdminTaxPage({ searchParams }: TaxPageProps) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">IVA</h1>
-        <Link href="/admin" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">IVA</h1>
+        <Link
+          href="/admin"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Panel
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         El IVA que cobra la tienda sale de esta tabla. Un cambio de tarifa es una
         fila nueva con la fecha desde la que se aplica: el historial no se edita
         ni se borra, y los pedidos ya hechos conservan el IVA con el que se
         cobraron.
       </p>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm font-medium text-green-800">
+      <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold text-[var(--kelp-text)]">
         {created === "1" ? "Tarifa registrada." : ""}
       </p>
 
@@ -106,51 +109,51 @@ export default async function AdminTaxPage({ searchParams }: TaxPageProps) {
                 aplica y la próxima tarifa programada.
               </caption>
               <thead>
-                <tr className="border-b border-neutral-300">
-                  <th scope="col" className="py-2 pr-3 font-semibold">
+                <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+                  <th scope="col" className="px-3 py-2.5">
                     Categoría
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">
+                  <th scope="col" className="px-3 py-2.5">
                     IVA vigente
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-semibold">
+                  <th scope="col" className="px-3 py-2.5">
                     Vigente desde
                   </th>
-                  <th scope="col" className="py-2 font-semibold">
+                  <th scope="col" className="px-3 py-2.5">
                     Tarifa programada
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {summary.map((row) => (
-                  <tr key={row.category} className="border-b border-neutral-200 align-top">
-                    <td className="py-3 pr-3 font-medium">{row.label}</td>
-                    <td className="py-3 pr-3">
+                  <tr key={row.category} className="border-b border-[var(--border-subtle)] align-top last:border-b-0">
+                    <td className="px-3 py-3 font-semibold text-[var(--pacific-ink)]">{row.label}</td>
+                    <td className="px-3 py-3">
                       {row.inForce === null ? (
-                        <span className="text-red-800">
+                        <span className="font-medium text-[var(--vermilion-text)]">
                           {row.formError ?? NO_RATE_IN_FORCE_MESSAGE}
                         </span>
                       ) : (
-                        <span className="font-medium">
+                        <span className="font-mono font-semibold tabular-nums text-[var(--pacific-deep)]">
                           {rateLabel(row.inForce.rateBps)}
                         </span>
                       )}
                     </td>
-                    <td className="py-3 pr-3">
+                    <td className="px-3 py-3 font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
                       {row.inForce === null
                         ? "—"
                         : formatEcuadorDateTime(row.inForce.effectiveFrom)}
                     </td>
-                    <td className="py-3">
+                    <td className="px-3 py-3">
                       {row.scheduled === null ? (
-                        <span className="text-neutral-500">—</span>
+                        <span className="text-[var(--pacific-muted)]">—</span>
                       ) : (
                         <>
                           <RateStatusBadge status="SCHEDULED" />
-                          <span className="mt-1 block font-medium">
+                          <span className="mt-1 block font-mono font-semibold tabular-nums text-[var(--pacific-deep)]">
                             {rateLabel(row.scheduled.rateBps)}
                           </span>
-                          <span className="block text-xs text-neutral-600">
+                          <span className="block font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
                             desde {formatEcuadorDateTime(row.scheduled.effectiveFrom)}
                           </span>
                         </>
@@ -162,7 +165,7 @@ export default async function AdminTaxPage({ searchParams }: TaxPageProps) {
             </table>
           </div>
           {hasScheduled ? (
-            <p className="mt-4 text-sm text-neutral-700">{RATE_SCHEDULED_NOTICE}</p>
+            <p className="mt-4 text-sm text-[var(--pacific-muted)]">{RATE_SCHEDULED_NOTICE}</p>
           ) : null}
         </AdminCard>
 
@@ -180,20 +183,20 @@ export default async function AdminTaxPage({ searchParams }: TaxPageProps) {
                   reciente a la más antigua.
                 </caption>
                 <thead>
-                  <tr className="border-b border-neutral-300">
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                  <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+                    <th scope="col" className="px-3 py-2.5">
                       Categoría
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Tarifa
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Vigente desde
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Estado
                     </th>
-                    <th scope="col" className="py-2 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Nota
                     </th>
                   </tr>
@@ -214,16 +217,16 @@ export default async function AdminTaxPage({ searchParams }: TaxPageProps) {
                       summary.find((row) => row.category === rate.category)?.label ??
                       rate.category;
                     return (
-                      <tr key={rate.id} className="border-b border-neutral-200 align-top">
-                        <td className="py-3 pr-3">{categoryLabel}</td>
-                        <td className="py-3 pr-3 font-medium">{rateLabel(rate.rateBps)}</td>
-                        <td className="py-3 pr-3">
+                      <tr key={rate.id} className="border-b border-[var(--border-subtle)] align-top last:border-b-0">
+                        <td className="px-3 py-3 font-medium text-[var(--pacific-ink)]">{categoryLabel}</td>
+                        <td className="px-3 py-3 font-mono font-semibold tabular-nums text-[var(--pacific-deep)]">{rateLabel(rate.rateBps)}</td>
+                        <td className="px-3 py-3 font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
                           {formatEcuadorDateTime(rate.effectiveFrom)}
                         </td>
-                        <td className="py-3 pr-3">
+                        <td className="px-3 py-3">
                           <RateStatusBadge status={status} />
                         </td>
-                        <td className="py-3 text-neutral-700">{rate.note ?? "—"}</td>
+                        <td className="px-3 py-3 text-[var(--pacific-muted)]">{rate.note ?? "—"}</td>
                       </tr>
                     );
                   })}
@@ -231,7 +234,7 @@ export default async function AdminTaxPage({ searchParams }: TaxPageProps) {
               </table>
             </div>
           )}
-          <p className="mt-4 text-sm text-neutral-600">
+          <p className="mt-4 text-sm text-[var(--pacific-muted)]">
             Las tarifas no se editan ni se borran: si hay que corregir el IVA, se
             registra una tarifa nueva desde la fecha de la corrección.
           </p>

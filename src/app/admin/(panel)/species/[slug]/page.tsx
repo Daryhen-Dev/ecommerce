@@ -62,17 +62,22 @@ export default async function EditSpeciesPage({
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">{species.name}</h1>
-        <Link href="/admin/species" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          {species.name}
+        </h1>
+        <Link
+          href="/admin/species"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Volver a especies
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         Los cambios se aplican al siguiente pedido. Los pedidos ya pagados
         conservan el precio y el descuento con los que se cobraron.
       </p>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm font-medium text-green-800">
+      <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold text-[var(--kelp-text)]">
         {created === "1" ? "Especie creada." : saved === "1" ? "Cambios guardados." : ""}
       </p>
 
@@ -112,24 +117,24 @@ export default async function EditSpeciesPage({
                       Temporadas registradas, de la más antigua a la más reciente.
                     </caption>
                     <thead>
-                      <tr className="border-b border-neutral-300">
-                        <th scope="col" className="py-2 pr-3 font-semibold">
+                      <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+                        <th scope="col" className="px-3 py-2.5">
                           Inicio
                         </th>
-                        <th scope="col" className="py-2 pr-3 font-semibold">
+                        <th scope="col" className="px-3 py-2.5">
                           Fin
                         </th>
-                        <th scope="col" className="py-2 font-semibold">
+                        <th scope="col" className="px-3 py-2.5">
                           Acción
                         </th>
                       </tr>
                     </thead>
                     <tbody>
                       {species.seasons.map((season) => (
-                        <tr key={season.id} className="border-b border-neutral-200 align-top">
-                          <td className="py-3 pr-3">{formatEcuadorDateTime(season.startsAt)}</td>
-                          <td className="py-3 pr-3">{formatEcuadorDateTime(season.endsAt)}</td>
-                          <td className="py-3">
+                        <tr key={season.id} className="border-b border-[var(--border-subtle)] align-top last:border-b-0">
+                          <td className="px-3 py-3 font-mono text-xs tabular-nums">{formatEcuadorDateTime(season.startsAt)}</td>
+                          <td className="px-3 py-3 font-mono text-xs tabular-nums">{formatEcuadorDateTime(season.endsAt)}</td>
+                          <td className="px-3 py-3">
                             <form action={removeSeason}>
                               <input type="hidden" name="speciesSlug" value={species.slug} />
                               <input type="hidden" name="seasonId" value={season.id} />
@@ -145,15 +150,15 @@ export default async function EditSpeciesPage({
                 </div>
               )}
 
-              <div className="mt-6 border-t border-neutral-200 pt-6">
-                <h3 className="text-base font-semibold">Agregar temporada</h3>
+              <div className="mt-6 border-t border-[var(--border-subtle)] pt-6">
+                <h3 className="text-base font-bold text-[var(--pacific-deep)]">Agregar temporada</h3>
                 <div className="mt-3">
                   <SpeciesSeasonForm action={addSeason} speciesSlug={species.slug} />
                 </div>
               </div>
             </>
           ) : (
-            <p className="text-neutral-700">
+            <p className="text-[var(--pacific-muted)]">
               Esta especie no es de temporada: se vende todo el año mientras tenga
               kilos disponibles. Marca «Especie de temporada» y guarda los cambios
               para administrar temporadas.

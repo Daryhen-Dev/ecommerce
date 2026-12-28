@@ -158,7 +158,11 @@ export default function CartView({
   // --- branch: mounted? ---
 
   if (cartItems === null) {
-    return <p className="mt-8 text-neutral-700">Cargando tu carrito…</p>;
+    return (
+      <p className="mt-8 text-sm font-medium text-[var(--pacific-muted)]">
+        Cargando tu carrito…
+      </p>
+    );
   }
 
   const quoteLoading =
@@ -179,25 +183,31 @@ export default function CartView({
 
   if (flightClosed || showStaleEmptyCart) {
     return (
-      <section aria-labelledby="stale-heading" className="mt-8">
-        <h2 id="stale-heading" className="text-xl font-semibold">
+      <section
+        aria-labelledby="stale-heading"
+        className="mt-8 rounded-sm border border-[var(--vermilion-border)] bg-[var(--surface-card)] p-6 shadow-sm"
+      >
+        <h2
+          id="stale-heading"
+          className="font-display text-xl font-bold text-[var(--vermilion-text)]"
+        >
           Tu carrito ya no es válido
         </h2>
-        <p role="alert" className="mt-3 text-neutral-800">
+        <p role="alert" className="mt-3 text-sm text-[var(--pacific-ink)]">
           El vuelo de tu carrito ya cerró pedidos. Elige tu pedido para el
           próximo vuelo.
         </p>
-        <div className="mt-4 flex items-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={flightClosed ? onClearClosedFlight : clearStaleCarts}
-            className="rounded bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="rounded-sm bg-[var(--pacific-deep)] px-4 py-2 text-sm font-semibold text-[var(--pacific-on-dark)] transition-coastal hover:bg-[var(--pacific-abyss)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
           >
             Vaciar carrito
           </button>
           <Link
             href={`/${airportCode}`}
-            className="font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
           >
             Ver el próximo vuelo
           </Link>
@@ -210,16 +220,22 @@ export default function CartView({
 
   if (cartItems.length === 0) {
     return (
-      <section aria-labelledby="empty-heading" className="mt-8">
-        <h2 id="empty-heading" className="text-xl font-semibold">
+      <section
+        aria-labelledby="empty-heading"
+        className="mt-8 rounded-sm border border-[var(--border-rule)] bg-[var(--surface-card)] p-6 shadow-sm"
+      >
+        <h2
+          id="empty-heading"
+          className="font-display text-xl font-bold text-[var(--pacific-deep)]"
+        >
           Tu carrito está vacío
         </h2>
-        <p className="mt-2 text-neutral-700">
+        <p className="mt-2 text-sm text-[var(--pacific-muted)]">
           Elige el pescado que quieres llevar desde el catálogo.
         </p>
         <Link
           href={`/${airportCode}`}
-          className="mt-4 inline-block font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="mt-5 inline-flex items-center rounded-sm bg-[var(--saffron)] px-4 py-2 text-sm font-bold text-[var(--pacific-ink)] transition-coastal hover:bg-[var(--saffron-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pacific-deep)]"
         >
           Volver al catálogo
         </Link>
@@ -257,177 +273,201 @@ export default function CartView({
         role="region"
         aria-label="Líneas de tu carrito"
         tabIndex={0}
-        className="relative mt-4 overflow-x-auto rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="relative mt-4 overflow-x-auto rounded-sm border border-[var(--border-rule)] bg-[var(--surface-card)] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
       >
-      <table className="w-full min-w-max border-collapse text-sm">
-        <caption className="sr-only">Líneas de tu carrito</caption>
-        <thead>
-          <tr className="border-b border-neutral-300 text-left">
-            <th scope="col" className="py-2 pr-4">Especie</th>
-            <th scope="col" className="py-2 pr-4">Cantidad</th>
-            <th scope="col" className="py-2 pr-4">Precio por kg</th>
-            <th scope="col" className="py-2 pr-4">Descuento</th>
-            <th scope="col" className="py-2 pr-4">Subtotal sin IVA</th>
-            <th scope="col" className="py-2 pr-4">IVA</th>
-            <th scope="col" className="py-2 pr-4">Total</th>
-            <th scope="col" className="py-2">
-              <span className="sr-only">Acciones</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {cartItems.map((cartItem) => {
-            const item = itemsBySlug.get(cartItem.slug);
-            const name = item?.name ?? cartItem.slug;
-            const quoteLine = pricedBySlug.get(cartItem.slug);
-            const errorLine = errorBySlug.get(cartItem.slug);
-            const rowError = rowErrors[cartItem.slug];
-            const lineMessage =
-              rowError ?? (errorLine !== undefined ? errorMessage(errorLine, item) : null);
-            return (
-              <tr key={cartItem.slug} className="border-b border-neutral-200">
-                <th scope="row" className="py-3 pr-4 text-left font-medium">
-                  {name}
-                  <span className="sr-only">
-                    Cantidad en el carrito: {formatKilograms(grams(cartItem.grams))}
-                  </span>
-                </th>
-                <td className="py-3 pr-4">
-                  <form
-                    onSubmit={(event) => {
-                      if (item !== undefined) onRowSubmit(event, cartItem.slug, item);
-                    }}
-                    className="flex items-center gap-1"
+        <table className="w-full min-w-max border-collapse text-sm">
+          <caption className="sr-only">Líneas de tu carrito</caption>
+          <thead>
+            <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-left text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+              <th scope="col" className="px-4 py-3">Especie</th>
+              <th scope="col" className="px-4 py-3">Cantidad</th>
+              <th scope="col" className="px-4 py-3">Precio por kg</th>
+              <th scope="col" className="px-4 py-3">Descuento</th>
+              <th scope="col" className="px-4 py-3">Subtotal sin IVA</th>
+              <th scope="col" className="px-4 py-3">IVA</th>
+              <th scope="col" className="px-4 py-3">Total</th>
+              <th scope="col" className="px-4 py-3">
+                <span className="sr-only">Acciones</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {cartItems.map((cartItem) => {
+              const item = itemsBySlug.get(cartItem.slug);
+              const name = item?.name ?? cartItem.slug;
+              const quoteLine = pricedBySlug.get(cartItem.slug);
+              const errorLine = errorBySlug.get(cartItem.slug);
+              const rowError = rowErrors[cartItem.slug];
+              const lineMessage =
+                rowError ?? (errorLine !== undefined ? errorMessage(errorLine, item) : null);
+              return (
+                <tr
+                  key={cartItem.slug}
+                  className="border-b border-[var(--border-subtle)] last:border-b-0"
+                >
+                  <th
+                    scope="row"
+                    className="px-4 py-3.5 text-left font-semibold text-[var(--pacific-ink)]"
                   >
-                    <label className="sr-only" htmlFor={`qty-${cartItem.slug}`}>
-                      Cantidad de {name} en kg
-                    </label>
-                    <input
-                      key={`${cartItem.slug}-${cartItem.grams}`}
-                      id={`qty-${cartItem.slug}`}
-                      name="quantity"
-                      type="text"
-                      inputMode="decimal"
-                      autoComplete="off"
-                      defaultValue={kgNumberText(cartItem.grams)}
-                      aria-describedby={
-                        lineMessage !== null ? `qty-error-${cartItem.slug}` : undefined
-                      }
-                      aria-invalid={rowError !== undefined || errorLine !== undefined ? true : undefined}
-                      onBlur={(event) => {
-                        if (item !== undefined) {
-                          commitQuantity(cartItem.slug, event.target.value, item);
-                        }
+                    {name}
+                    <span className="sr-only">
+                      Cantidad en el carrito: {formatKilograms(grams(cartItem.grams))}
+                    </span>
+                  </th>
+                  <td className="px-4 py-3.5">
+                    <form
+                      onSubmit={(event) => {
+                        if (item !== undefined) onRowSubmit(event, cartItem.slug, item);
                       }}
-                      className="w-20 rounded border border-neutral-300 px-2 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                    />
-                    <span aria-hidden="true">kg</span>
-                  </form>
-                  {lineMessage !== null && (
-                    <p
-                      id={`qty-error-${cartItem.slug}`}
-                      aria-live="polite"
-                      className="mt-1 max-w-xs text-red-800"
+                      className="flex items-center gap-1.5"
                     >
-                      {lineMessage}
-                    </p>
-                  )}
-                </td>
-                <td className="py-3 pr-4">
-                  {item !== undefined ? usd(item.pricePerKgCents) : "—"}
-                </td>
-                <td className="py-3 pr-4">
-                  {quoteLine !== undefined ? formatPercentFromBps(quoteLine.discountBps) : "—"}
-                </td>
-                <td className="py-3 pr-4">
-                  {quoteLine !== undefined
-                    ? usd(quoteLine.grossCents - quoteLine.discountCents)
-                    : "—"}
-                </td>
-                <td className="py-3 pr-4">
-                  {quoteLine !== undefined ? usd(quoteLine.vatCents) : "—"}
-                </td>
-                <td className="py-3">
-                  {quoteLine !== undefined ? usd(quoteLine.lineTotalCents) : "—"}
-                </td>
-                <td className="py-3 text-right">
-                  <button
-                    type="button"
-                    aria-label={`Quitar ${name}`}
-                    onClick={() => cart.removeItem(cartItem.slug)}
-                    className="font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >
-                    Quitar
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                      <label className="sr-only" htmlFor={`qty-${cartItem.slug}`}>
+                        Cantidad de {name} en kg
+                      </label>
+                      <input
+                        key={`${cartItem.slug}-${cartItem.grams}`}
+                        id={`qty-${cartItem.slug}`}
+                        name="quantity"
+                        type="text"
+                        inputMode="decimal"
+                        autoComplete="off"
+                        defaultValue={kgNumberText(cartItem.grams)}
+                        aria-describedby={
+                          lineMessage !== null ? `qty-error-${cartItem.slug}` : undefined
+                        }
+                        aria-invalid={rowError !== undefined || errorLine !== undefined ? true : undefined}
+                        onBlur={(event) => {
+                          if (item !== undefined) {
+                            commitQuantity(cartItem.slug, event.target.value, item);
+                          }
+                        }}
+                        className="w-20 rounded-sm border border-[var(--border-rule)] bg-white px-2 py-1 font-mono text-sm tabular-nums text-[var(--pacific-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
+                      />
+                      <span aria-hidden="true" className="text-[var(--pacific-muted)]">
+                        kg
+                      </span>
+                    </form>
+                    {lineMessage !== null && (
+                      <p
+                        id={`qty-error-${cartItem.slug}`}
+                        aria-live="polite"
+                        className="mt-1 max-w-xs text-xs font-medium text-[var(--vermilion-text)]"
+                      >
+                        {lineMessage}
+                      </p>
+                    )}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[var(--pacific-ink)]">
+                    {item !== undefined ? usd(item.pricePerKgCents) : "—"}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[var(--pacific-muted)]">
+                    {quoteLine !== undefined ? formatPercentFromBps(quoteLine.discountBps) : "—"}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[var(--pacific-ink)]">
+                    {quoteLine !== undefined
+                      ? usd(quoteLine.grossCents - quoteLine.discountCents)
+                      : "—"}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[var(--pacific-ink)]">
+                    {quoteLine !== undefined ? usd(quoteLine.vatCents) : "—"}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono font-semibold tabular-nums text-[var(--pacific-deep)]">
+                    {quoteLine !== undefined ? usd(quoteLine.lineTotalCents) : "—"}
+                  </td>
+                  <td className="px-4 py-3.5 text-right">
+                    <button
+                      type="button"
+                      aria-label={`Quitar ${name}`}
+                      onClick={() => cart.removeItem(cartItem.slug)}
+                      className="text-sm font-semibold text-[var(--vermilion-text)] underline underline-offset-4 transition-coastal hover:text-[var(--vermilion)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
+                    >
+                      Quitar
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
 
       {quoteLoading && (
-        <p aria-live="polite" className="mt-4 text-neutral-700">
+        <p aria-live="polite" className="mt-4 text-sm font-medium text-[var(--pacific-muted)]">
           Calculando totales…
         </p>
       )}
       {quoteFailed && (
-        <p role="alert" className="mt-4 text-red-800">
+        <p
+          role="alert"
+          className="mt-4 rounded-sm border border-[var(--vermilion-border)] bg-[var(--vermilion-soft)] px-4 py-3 text-sm font-medium text-[var(--vermilion-text)]"
+        >
           No se pudo calcular el total. Intenta de nuevo.
         </p>
       )}
       {hasErrors && (
-        <p className="mt-4 text-neutral-800">
+        <p className="mt-4 rounded-sm border border-[var(--saffron-border)] bg-[var(--saffron-soft)] px-4 py-3 text-sm font-medium text-[var(--saffron-text)]">
           Hay líneas que no se pueden pedir: quítalas o ajústalas para continuar.
         </p>
       )}
 
       {quoteResult !== null && quoteResult.ok && quoteResult.totals !== null && (
-        <>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <section
             aria-labelledby="totals-heading"
             aria-live="polite"
-            className="mt-6 max-w-sm"
+            className="w-full max-w-md border-2 border-[var(--pacific-deep)] bg-[var(--surface-card)] p-1 shadow-sm"
           >
-            <h2 id="totals-heading" className="text-xl font-semibold">
-              Totales
-            </h2>
-            <dl className="mt-3 space-y-1">
-              <div className="flex justify-between">
-                <dt>Subtotal</dt>
-                <dd>{usd(quoteResult.totals.subtotalCents)}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt>Descuento por volumen</dt>
-                <dd>−{usd(quoteResult.totals.discountCents)}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt>IVA</dt>
-                <dd>{usd(quoteResult.totals.vatCents)}</dd>
-              </div>
-              <div className="flex justify-between border-t border-neutral-300 pt-1 font-semibold">
-                <dt>Total</dt>
-                <dd>{usd(quoteResult.totals.totalCents)}</dd>
-              </div>
-            </dl>
+            <div className="border border-[var(--border-rule)] p-5">
+              <h2
+                id="totals-heading"
+                className="font-display text-xl font-bold text-[var(--pacific-deep)]"
+              >
+                Totales
+              </h2>
+              <dl className="mt-4 space-y-2 text-sm">
+                <div className="flex justify-between text-[var(--pacific-ink)]">
+                  <dt>Subtotal</dt>
+                  <dd className="font-mono tabular-nums">
+                    {usd(quoteResult.totals.subtotalCents)}
+                  </dd>
+                </div>
+                <div className="flex justify-between text-[var(--kelp-text)]">
+                  <dt>Descuento por volumen</dt>
+                  <dd className="font-mono tabular-nums">
+                    −{usd(quoteResult.totals.discountCents)}
+                  </dd>
+                </div>
+                <div className="flex justify-between text-[var(--pacific-ink)]">
+                  <dt>IVA</dt>
+                  <dd className="font-mono tabular-nums">
+                    {usd(quoteResult.totals.vatCents)}
+                  </dd>
+                </div>
+                <div className="flex justify-between border-t border-[var(--border-rule)] pt-2.5 text-base font-bold text-[var(--pacific-deep)]">
+                  <dt>Total</dt>
+                  <dd className="font-mono tabular-nums">
+                    {usd(quoteResult.totals.totalCents)}
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </section>
 
-          <div className="mt-8">
+          <div>
             <button
               type="button"
               disabled
               aria-disabled="true"
               aria-describedby="payment-note"
-              className="rounded bg-neutral-300 px-6 py-2.5 font-semibold text-neutral-600"
+              className="w-full cursor-not-allowed rounded-sm border border-[var(--border-rule)] bg-[var(--surface-sand-strong)] px-6 py-3 font-semibold text-[var(--pacific-muted)] sm:w-auto"
             >
               Ir a pagar
             </button>
-            <p id="payment-note" className="mt-2 text-sm text-neutral-600">
+            <p id="payment-note" className="mt-2 text-sm text-[var(--pacific-muted)]">
               El pago en línea estará disponible pronto.
             </p>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

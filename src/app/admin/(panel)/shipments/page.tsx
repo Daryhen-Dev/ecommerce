@@ -41,10 +41,10 @@ function ShipmentStatusBadge({ status }: { status: AdminShipmentRow["status"] })
   const open = status === "SCHEDULED";
   return (
     <span
-      className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${
+      className={`inline-block rounded-sm border px-2 py-0.5 font-mono text-xs font-semibold ${
         open
-          ? "border-green-700 bg-green-100 text-green-950"
-          : "border-neutral-500 bg-neutral-100 text-neutral-800"
+          ? "border-[var(--kelp-border)] bg-[var(--kelp-soft)] text-[var(--kelp-text)]"
+          : "border-[var(--border-rule)] bg-[var(--surface-sand)] text-[var(--pacific-muted)]"
       }`}
     >
       {STATUS_LABELS[status]}
@@ -74,29 +74,37 @@ export default async function AdminShipmentsPage({ searchParams }: ShipmentsPage
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">Vuelos</h1>
-        <Link href="/admin" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          Vuelos
+        </h1>
+        <Link
+          href="/admin"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Panel
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         Cada vuelo abre pedidos hasta su cierre y los cierra al salir. Cerrar
         un vuelo lo saca de la tienda de inmediato; la carga compartida de los
         desembarques no cambia.
       </p>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm font-medium text-green-800">
+      <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold text-[var(--kelp-text)]">
         {created === "1" ? "Vuelo programado." : ""}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-4">
         <Link
           href="/admin/shipments/new"
-          className="rounded-md bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="rounded-sm bg-[var(--pacific-deep)] px-4 py-2 text-sm font-semibold text-[var(--pacific-on-dark)] transition-coastal hover:bg-[var(--pacific-abyss)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
         >
           Programar vuelo
         </Link>
-        <Link href="/admin/lots" className="font-medium underline underline-offset-4">
+        <Link
+          href="/admin/lots"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Ver desembarques
         </Link>
       </div>
@@ -107,7 +115,7 @@ export default async function AdminShipmentsPage({ searchParams }: ShipmentsPage
         <div className="mt-6 flex flex-col gap-6">
           {groups.map((group) => (
             <section key={group.code} aria-labelledby={`airport-${group.code}`}>
-              <h2 id={`airport-${group.code}`} className="text-xl font-semibold">
+              <h2 id={`airport-${group.code}`} className="text-xl font-bold text-[var(--pacific-deep)]">
                 {group.city} ({group.code})
               </h2>
               <div className="mt-3">
@@ -118,58 +126,58 @@ export default async function AdminShipmentsPage({ searchParams }: ShipmentsPage
                         Vuelos de {group.city}, del cierre más próximo al más lejano.
                       </caption>
                       <thead>
-                        <tr className="border-b border-neutral-300">
-                          <th scope="col" className="py-2 pr-3 font-semibold">
+                        <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+                          <th scope="col" className="px-3 py-2.5">
                             Vuelo
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-semibold">
+                          <th scope="col" className="px-3 py-2.5">
                             Cierre de pedidos
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-semibold">
+                          <th scope="col" className="px-3 py-2.5">
                             Salida
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-semibold">
+                          <th scope="col" className="px-3 py-2.5">
                             Llegada estimada
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-semibold">
+                          <th scope="col" className="px-3 py-2.5">
                             Retiro
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-semibold">
+                          <th scope="col" className="px-3 py-2.5">
                             Estado
                           </th>
-                          <th scope="col" className="py-2 font-semibold">
+                          <th scope="col" className="px-3 py-2.5">
                             Acción
                           </th>
                         </tr>
                       </thead>
                       <tbody>
                         {group.rows.map((shipment) => (
-                          <tr key={shipment.id} className="border-b border-neutral-200 align-top">
-                            <td className="py-3 pr-3">
+                          <tr key={shipment.id} className="border-b border-[var(--border-subtle)] align-top last:border-b-0">
+                            <td className="px-3 py-3 font-mono font-semibold text-[var(--pacific-deep)]">
                               {shipment.flightNumber ?? "Sin número"}
                               {/* Carrier as secondary line: keeps the table
                                   inside the panel width without losing data. */}
-                              <span className="block text-xs text-neutral-600">
+                              <span className="block font-sans text-xs font-normal text-[var(--pacific-muted)]">
                                 {shipment.carrier ?? "Sin transportista"}
                               </span>
                             </td>
-                            <td className="py-3 pr-3">
+                            <td className="px-3 py-3 font-mono text-xs tabular-nums">
                               {formatEcuadorDateTime(shipment.orderCutoffAt)}
                             </td>
-                            <td className="py-3 pr-3">
+                            <td className="px-3 py-3 font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
                               {formatEcuadorDateTime(shipment.departsAt)}
                             </td>
-                            <td className="py-3 pr-3">
+                            <td className="px-3 py-3 font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
                               {formatEcuadorDateTime(shipment.estimatedArrivalAt)}
                             </td>
-                            <td className="py-3 pr-3">
+                            <td className="px-3 py-3 font-mono text-xs tabular-nums">
                               {formatEcuadorDateTime(shipment.pickupStartsAt)} –{" "}
                               {formatEcuadorDateTime(shipment.pickupEndsAt)}
                             </td>
-                            <td className="py-3 pr-3">
+                            <td className="px-3 py-3">
                               <ShipmentStatusBadge status={shipment.status} />
                             </td>
-                            <td className="py-3">
+                            <td className="px-3 py-3">
                               {shipment.status === "SCHEDULED" ? (
                                 <form action={closeShipmentAction}>
                                   <input type="hidden" name="id" value={shipment.id} />
@@ -178,7 +186,7 @@ export default async function AdminShipmentsPage({ searchParams }: ShipmentsPage
                                   </button>
                                 </form>
                               ) : (
-                                <span className="text-neutral-500">—</span>
+                                <span className="text-[var(--pacific-muted)]">—</span>
                               )}
                             </td>
                           </tr>
@@ -193,7 +201,7 @@ export default async function AdminShipmentsPage({ searchParams }: ShipmentsPage
         </div>
       )}
 
-      <p className="mt-4 text-sm text-neutral-600">
+      <p className="mt-4 text-sm text-[var(--pacific-muted)]">
         Se muestran hasta 50 vuelos. Todas las horas son de Ecuador
         (America/Guayaquil).
       </p>

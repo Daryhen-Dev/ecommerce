@@ -15,6 +15,7 @@ import {
   mapAirports,
   type AirportOption,
   type AirportRow,
+  type CatalogItem,
   type CityCatalog,
   type ShipmentRow,
   type SpeciesRow,
@@ -37,52 +38,8 @@ export async function listAirports(): Promise<AirportOption[]> {
   return mapAirports(rows);
 }
 
-export async function getCityCatalog(
-  airportCode: string,
-  /** Request instant; defaults to now. Callers that need ONE instant across
-   * several rules (e.g. the cart quote: orderability + VAT rates) pass it. */
-  at: Date = new Date(),
-): Promise<CityCatalog | null> {
-  const code = airportCode.toUpperCase();
-  if (!/^[A-Z]{3}$/.test(code)) {
-    return null;
-  }
-
-  const airport = await db.airport.findUnique({
-    where: { code },
-    select: { id: true, code: true, city: true, name: true, active: true },
-  });
-  // Unknown or inactive airport: the page renders a 404.
-  if (!airport || !airport.active) {
-    return null;
-  }
-
-  // One bounded query per entity type (no N+1). The cutoff floor keeps old
-  // shipments out of the result set; the mapping still re-checks
-  // orderability per row. All discount tiers are read in the same batch:
-  // the mapping picks the global ones (speciesId null) and each species's
-  // own by id, and the tier table is small.
-  const [shipments, speciesWithSeasons, lots, tiers] = await Promise.all([
-    db.shipment.findMany({
-      where: {
-        airportId: airport.id,
-        status: "SCHEDULED",
-        orderCutoffAt: { gte: new Date(at.getTime() - DAY_MS) },
-      },
-      select: {
-        id: true,
-        carrier: true,
-        flightNumber: true,
-        orderCutoffAt: true,
-        departsAt: true,
-        estimatedArrivalAt: true,
-        pickupStartsAt: true,
-        pickupEndsAt: true,
-        status: true,
-        airport: { select: { code: true } },
-      },
-      orderBy: { orderCutoffAt: "asc" },
-    }),
+async function loadInventoryRows() {
+  const [speciesWithSeasons, lots, tiers] = await Promise.all([
     db.species.findMany({
       where: { active: true },
       select: {
@@ -121,19 +78,6 @@ export async function getCityCatalog(
     }),
   ]);
 
-  // Flatten the nested season rows into the plain row shapes the mapping expects.
-  const shipmentRows: ShipmentRow[] = shipments.map((row) => ({
-    id: row.id,
-    airportCode: row.airport.code,
-    carrier: row.carrier,
-    flightNumber: row.flightNumber,
-    orderCutoffAt: row.orderCutoffAt,
-    departsAt: row.departsAt,
-    estimatedArrivalAt: row.estimatedArrivalAt,
-    pickupStartsAt: row.pickupStartsAt,
-    pickupEndsAt: row.pickupEndsAt,
-    status: row.status,
-  }));
   const seasonRows = speciesWithSeasons.flatMap((s) => s.seasons);
   const speciesRows: SpeciesRow[] = speciesWithSeasons.map((s) => ({
     id: s.id,
@@ -149,13 +93,99 @@ export async function getCityCatalog(
     active: s.active,
   }));
 
+  return { speciesRows, seasonRows, lots, tiers };
+}
+
+/**
+ * Current fresh-fish catalog preview for the home page, reusing the exact
+ * same availability, season and volume-tier rules as city catalogs.
+ */
+export async function listHomeShowcase(
+  at: Date = new Date(),
+): Promise<CatalogItem[]> {
+  const { speciesRows, seasonRows, lots, tiers } = await loadInventoryRows();
+  const catalog = buildCityCatalog({
+    airport: { code: "UIO", city: "Quito", name: "Quito", active: true },
+    shipments: [],
+    species: speciesRows,
+    seasons: seasonRows,
+    lots,
+    tiers,
+    at,
+  });
+  return catalog.items;
+}
+
+export async function getCityCatalog(
+  airportCode: string,
+  /** Request instant; defaults to now. Callers that need ONE instant across
+   * several rules (e.g. the cart quote: orderability + VAT rates) pass it. */
+  at: Date = new Date(),
+): Promise<CityCatalog | null> {
+  const code = airportCode.toUpperCase();
+  if (!/^[A-Z]{3}$/.test(code)) {
+    return null;
+  }
+
+  const airport = await db.airport.findUnique({
+    where: { code },
+    select: { id: true, code: true, city: true, name: true, active: true },
+  });
+  // Unknown or inactive airport: the page renders a 404.
+  if (!airport || !airport.active) {
+    return null;
+  }
+
+  // One bounded query per entity type (no N+1). The cutoff floor keeps old
+  // shipments out of the result set; the mapping still re-checks
+  // orderability per row. All discount tiers are read in the same batch:
+  // the mapping picks the global ones (speciesId null) and each species's
+  // own by id, and the tier table is small.
+  const [shipments, inventory] = await Promise.all([
+    db.shipment.findMany({
+      where: {
+        airportId: airport.id,
+        status: "SCHEDULED",
+        orderCutoffAt: { gte: new Date(at.getTime() - DAY_MS) },
+      },
+      select: {
+        id: true,
+        carrier: true,
+        flightNumber: true,
+        orderCutoffAt: true,
+        departsAt: true,
+        estimatedArrivalAt: true,
+        pickupStartsAt: true,
+        pickupEndsAt: true,
+        status: true,
+        airport: { select: { code: true } },
+      },
+      orderBy: { orderCutoffAt: "asc" },
+    }),
+    loadInventoryRows(),
+  ]);
+
+  // Flatten the nested season rows into the plain row shapes the mapping expects.
+  const shipmentRows: ShipmentRow[] = shipments.map((row) => ({
+    id: row.id,
+    airportCode: row.airport.code,
+    carrier: row.carrier,
+    flightNumber: row.flightNumber,
+    orderCutoffAt: row.orderCutoffAt,
+    departsAt: row.departsAt,
+    estimatedArrivalAt: row.estimatedArrivalAt,
+    pickupStartsAt: row.pickupStartsAt,
+    pickupEndsAt: row.pickupEndsAt,
+    status: row.status,
+  }));
+
   return buildCityCatalog({
     airport: airport,
     shipments: shipmentRows,
-    species: speciesRows,
-    seasons: seasonRows,
-    lots: lots,
-    tiers: tiers,
+    species: inventory.speciesRows,
+    seasons: inventory.seasonRows,
+    lots: inventory.lots,
+    tiers: inventory.tiers,
     at,
   });
 }

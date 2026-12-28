@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
@@ -60,17 +61,35 @@ export default async function CartPage({ params }: PageProps) {
   const shipment = catalog.shipment;
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-12">
-      <h1 className="text-3xl font-bold sm:text-4xl">Tu carrito</h1>
-      <div className="mt-8">
-        <FlightCard city={catalog.airport.city} shipment={shipment} />
+    <main className="w-full">
+      <div className="bg-[var(--pacific-deep)] text-[var(--pacific-on-dark)]">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-6 sm:py-7">
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--pacific-on-dark)] sm:text-4xl">
+              Tu carrito
+            </h1>
+            <span className="text-sm font-medium text-[var(--pacific-on-dark-muted)]">
+              · {catalog.airport.city}
+            </span>
+          </div>
+          <Link
+            href={`/${catalog.airport.code.toLowerCase()}`}
+            className="text-sm font-semibold text-[var(--pacific-on-dark)] underline underline-offset-4 transition-coastal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
+          >
+            Seguir comprando
+          </Link>
+        </div>
       </div>
-      <CartView
-        airportCode={catalog.airport.code}
-        shipmentId={shipment?.id ?? ""}
-        items={items}
-        otherCityShipmentIds={otherCityShipmentIds}
-      />
+
+      <div className="mx-auto w-full max-w-5xl px-5 py-6 sm:px-6 sm:py-8">
+        <FlightCard city={catalog.airport.city} shipment={shipment} />
+        <CartView
+          airportCode={catalog.airport.code}
+          shipmentId={shipment?.id ?? ""}
+          items={items}
+          otherCityShipmentIds={otherCityShipmentIds}
+        />
+      </div>
     </main>
   );
 }

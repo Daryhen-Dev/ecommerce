@@ -23,12 +23,17 @@ export default function NewSpeciesPage() {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">Nueva especie</h1>
-        <Link href="/admin/species" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          Nueva especie
+        </h1>
+        <Link
+          href="/admin/species"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Volver a especies
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         La especie queda disponible en la tienda en cuanto tenga precio y al
         menos un desembarque abierto. Si es de temporada, agrega sus temporadas
         después de crearla.

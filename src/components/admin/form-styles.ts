@@ -4,21 +4,21 @@
 
 /** Text input, select and datetime-local control. */
 export const inputClass =
-  "w-full rounded-md border border-neutral-400 bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "w-full rounded-sm border border-[var(--border-rule)] bg-white px-3 py-2 text-[var(--pacific-ink)] placeholder:text-[var(--pacific-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]";
 
 /** One label + control + error group. */
-export const fieldGroupClass = "flex flex-col gap-1";
+export const fieldGroupClass = "flex flex-col gap-1.5";
 
 /** Field label. */
-export const labelClass = "text-sm font-medium";
+export const labelClass = "text-sm font-semibold text-[var(--pacific-ink)]";
 
 /** Helper text under a control. */
-export const hintClass = "text-xs text-neutral-600";
+export const hintClass = "text-xs text-[var(--pacific-muted)]";
 
 /** Primary submit button. */
 export const submitButtonClass =
-  "w-fit rounded-md bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "w-fit rounded-sm bg-[var(--pacific-deep)] px-4 py-2 text-sm font-semibold text-[var(--pacific-on-dark)] transition-coastal hover:bg-[var(--pacific-abyss)] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]";
 
 /** Secondary/inline button (close a lot, filter a list). */
 export const inlineButtonClass =
-  "rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "rounded-sm border border-[var(--border-rule)] bg-[var(--surface-sand)] px-3 py-1.5 text-sm font-semibold text-[var(--pacific-ink)] transition-coastal hover:bg-[var(--surface-sand-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]";

@@ -16,7 +16,11 @@ export default function FieldError({
     return null;
   }
   return (
-    <p id={`${field}-error`} role="alert" className="text-sm text-red-800">
+    <p
+      id={`${field}-error`}
+      role="alert"
+      className="text-sm font-medium text-[var(--vermilion-text)]"
+    >
       {message}
     </p>
   );

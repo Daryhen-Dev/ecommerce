@@ -26,12 +26,17 @@ export default async function NewLotPage() {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">Nuevo desembarque</h1>
-        <Link href="/admin/lots" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          Nuevo desembarque
+        </h1>
+        <Link
+          href="/admin/lots"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Volver a desembarques
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         Registra el lote que acaba de llegar. Empieza abierto y sin kilos
         reservados: los kilos reservados solo aumentan con pedidos pagados.
       </p>
@@ -39,7 +44,7 @@ export default async function NewLotPage() {
       <div className="mt-8">
         <AdminCard>
           {species.length === 0 ? (
-            <p className="text-neutral-700">
+            <p className="text-[var(--pacific-muted)]">
               No hay especies activas para registrar un desembarque.
             </p>
           ) : (

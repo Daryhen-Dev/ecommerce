@@ -47,28 +47,35 @@ const SECTIONS = [
 export default function AdminDashboardPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold sm:text-4xl">Panel de la cooperativa</h1>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+        Panel de la cooperativa
+      </h1>
+      <p className="mt-2 max-w-2xl text-base leading-relaxed text-[var(--pacific-muted)]">
         Desde aquí se opera la venta diaria: desembarques, vuelos, especies,
         pedidos e IVA. Todo lo que cambies aquí se ve en la tienda en el
         siguiente pedido; los pedidos ya hechos conservan su precio.
       </p>
 
-      <section aria-labelledby="secciones" className="mt-10">
-        <h2 id="secciones" className="text-xl font-semibold">
+      <section aria-labelledby="secciones" className="mt-8">
+        <h2
+          id="secciones"
+          className="text-xl font-bold text-[var(--pacific-ink)]"
+        >
           Secciones
         </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SECTIONS.map((section) => (
-            <li key={section.href}>
+            <li key={section.href} className="h-full">
               <AdminCard>
                 <Link
                   href={section.href}
-                  className="text-lg font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="text-lg font-bold text-[var(--pacific-deep)] underline underline-offset-4 transition-coastal hover:text-[var(--pacific-abyss)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
                 >
                   {section.name}
                 </Link>
-                <p className="mt-2 text-sm text-neutral-600">{section.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--pacific-muted)]">
+                  {section.description}
+                </p>
               </AdminCard>
             </li>
           ))}

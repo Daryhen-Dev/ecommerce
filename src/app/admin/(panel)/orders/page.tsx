@@ -45,13 +45,13 @@ type OrdersPageProps = {
 function OrderStatusBadge({ status }: { status: OrderStatus }) {
   const tone =
     status === "PAID"
-      ? "border-green-700 bg-green-100 text-green-950"
+      ? "border-[var(--kelp-border)] bg-[var(--kelp-soft)] text-[var(--kelp-text)]"
       : status === "PENDING_PAYMENT"
-        ? "border-amber-700 bg-amber-100 text-amber-950"
-        : "border-neutral-500 bg-neutral-100 text-neutral-800";
+        ? "border-[var(--saffron-border)] bg-[var(--saffron-soft)] text-[var(--saffron-text)]"
+        : "border-[var(--border-rule)] bg-[var(--surface-sand)] text-[var(--pacific-muted)]";
   return (
     <span
-      className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${tone}`}
+      className={`inline-block rounded-sm border px-2 py-0.5 font-mono text-xs font-semibold ${tone}`}
     >
       {orderStatusLabel(status)}
     </span>
@@ -87,27 +87,27 @@ function OrderCard({ order }: { order: AdminOrderRow }) {
   return (
     <article
       aria-labelledby={codeId}
-      className="rounded-lg border border-neutral-300 bg-white p-5"
+      className="rounded-sm border border-[var(--border-rule)] bg-[var(--surface-card)] p-5 shadow-sm sm:p-6"
     >
-      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-neutral-200 pb-3">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div>
-          <p className="text-xs font-medium tracking-wide text-neutral-600 uppercase">
+          <p className="text-xs font-semibold tracking-wide text-[var(--pacific-muted)] uppercase">
             Código de retiro
           </p>
           <p
             id={codeId}
-            className="font-mono text-2xl font-bold tracking-wide break-all"
+            className="font-mono text-2xl font-bold tracking-wide text-[var(--pacific-deep)] break-all"
           >
             {order.code}
           </p>
         </div>
         <div className="flex flex-col items-start gap-1 sm:items-end">
           <OrderStatusBadge status={order.status} />
-          <p className="text-xs text-neutral-600">
+          <p className="font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
             Pedido el {formatEcuadorDateTime(order.createdAt)}
           </p>
           {order.paidAt === null ? null : (
-            <p className="text-xs text-neutral-600">
+            <p className="font-mono text-xs tabular-nums text-[var(--pacific-muted)]">
               Pagado el {formatEcuadorDateTime(order.paidAt)}
             </p>
           )}
@@ -140,28 +140,28 @@ function OrderCard({ order }: { order: AdminOrderRow }) {
             registrarlo.
           </caption>
           <thead>
-            <tr className="border-b border-neutral-300">
-              <th scope="col" className="py-2 pr-3 font-semibold">
+            <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+              <th scope="col" className="px-3 py-2">
                 Especie
               </th>
-              <th scope="col" className="py-2 pr-3 font-semibold">
+              <th scope="col" className="px-3 py-2">
                 Kilos
               </th>
-              <th scope="col" className="py-2 pr-3 font-semibold">
+              <th scope="col" className="px-3 py-2">
                 Precio por kilo
               </th>
-              <th scope="col" className="py-2 font-semibold">
+              <th scope="col" className="px-3 py-2">
                 Total de la línea
               </th>
             </tr>
           </thead>
           <tbody>
             {order.items.map((item) => (
-              <tr key={item.id} className="border-b border-neutral-200">
-                <td className="py-2 pr-3">{item.speciesName}</td>
-                <td className="py-2 pr-3">{formatWeightLabel(item.grams)}</td>
-                <td className="py-2 pr-3">{usd(item.pricePerKgCents)}</td>
-                <td className="py-2">{usd(item.lineTotalCents)}</td>
+              <tr key={item.id} className="border-b border-[var(--border-subtle)] last:border-b-0">
+                <td className="px-3 py-2 font-medium">{item.speciesName}</td>
+                <td className="px-3 py-2 font-mono tabular-nums">{formatWeightLabel(item.grams)}</td>
+                <td className="px-3 py-2 font-mono tabular-nums">{usd(item.pricePerKgCents)}</td>
+                <td className="px-3 py-2 font-mono font-semibold tabular-nums text-[var(--pacific-deep)]">{usd(item.lineTotalCents)}</td>
               </tr>
             ))}
           </tbody>
@@ -170,19 +170,19 @@ function OrderCard({ order }: { order: AdminOrderRow }) {
 
       <dl className="mt-4 ml-auto grid w-full max-w-sm gap-1 text-sm sm:grid-cols-2">
         <dt className="sm:col-span-1">Subtotal</dt>
-        <dd className="sm:text-right">{usd(order.subtotalCents)}</dd>
+        <dd className="font-mono tabular-nums sm:text-right">{usd(order.subtotalCents)}</dd>
         <dt className="sm:col-span-1">Descuento</dt>
-        <dd className="sm:text-right">{usd(order.discountCents)}</dd>
+        <dd className="font-mono tabular-nums sm:text-right">{usd(order.discountCents)}</dd>
         <dt className="sm:col-span-1">IVA</dt>
-        <dd className="sm:text-right">{usd(order.vatCents)}</dd>
-        <dt className="border-t border-neutral-300 pt-1 font-semibold sm:col-span-1">
+        <dd className="font-mono tabular-nums sm:text-right">{usd(order.vatCents)}</dd>
+        <dt className="border-t border-[var(--border-rule)] pt-1 font-bold text-[var(--pacific-deep)] sm:col-span-1">
           Total
         </dt>
-        <dd className="border-t border-neutral-300 pt-1 font-semibold sm:text-right">
+        <dd className="border-t border-[var(--border-rule)] pt-1 font-mono font-bold tabular-nums text-[var(--pacific-deep)] sm:text-right">
           {usd(order.totalCents)}
         </dd>
-        <dt className="sm:col-span-1">Peso total</dt>
-        <dd className="sm:text-right">{formatWeightLabel(order.totalGrams)}</dd>
+        <dt className="text-[var(--pacific-muted)] sm:col-span-1">Peso total</dt>
+        <dd className="font-mono tabular-nums text-[var(--pacific-muted)] sm:text-right">{formatWeightLabel(order.totalGrams)}</dd>
       </dl>
 
       {order.status === "PENDING_PAYMENT" ? (
@@ -192,7 +192,7 @@ function OrderCard({ order }: { order: AdminOrderRow }) {
           currentStatus={order.status}
         />
       ) : (
-        <p className="mt-4 text-sm text-neutral-700">{settledNote(order.status)}</p>
+        <p className="mt-4 text-sm text-[var(--pacific-muted)]">{settledNote(order.status)}</p>
       )}
     </article>
   );
@@ -219,12 +219,17 @@ export default async function AdminOrdersPage({ searchParams }: OrdersPageProps)
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">Pedidos</h1>
-        <Link href="/admin" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          Pedidos
+        </h1>
+        <Link
+          href="/admin"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Panel
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         Cada pedido guarda el código de retiro que el cliente presenta en el
         aeropuerto, sus ítems y sus montos tal como quedaron al registrarse.
         Cambiar un precio en la tienda no reescribe un pedido ya hecho: aquí solo
@@ -297,7 +302,7 @@ export default async function AdminOrdersPage({ searchParams }: OrdersPageProps)
             )}
           </div>
 
-          <p className="mt-4 text-sm text-neutral-600">
+          <p className="mt-4 text-sm text-[var(--pacific-muted)]">
             Se muestran los últimos 50 pedidos del vuelo, del más reciente al
             más antiguo. Los montos están en dólares y no se recalculan.
           </p>

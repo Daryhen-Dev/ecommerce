@@ -42,42 +42,59 @@ export default async function CityCatalogPage({ params }: PageProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-12">
-      <h1 className="text-3xl font-bold sm:text-4xl">
-        Pescado fresco para retirar en {catalog.airport.city}
-      </h1>
-      <div className="mt-3 flex items-center gap-4">
-        <Link
-          href="/"
-          className="font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          Cambiar ciudad
-        </Link>
-        {catalog.shipment !== null && (
-          <CartLink airportCode={catalog.airport.code} shipmentId={catalog.shipment.id} />
-        )}
-      </div>
-
-      <div className="mt-8">
-        <FlightCard city={catalog.airport.city} shipment={catalog.shipment} />
-      </div>
-
-      <section aria-labelledby="species-heading" className="mt-12">
-        <h2 id="species-heading" className="text-2xl font-semibold">
-          Especies para tu pedido
-        </h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {catalog.items.map((item) => (
-            <li key={item.slug} className="h-full">
-              <SpeciesCard
-                item={item}
-                orderable={catalog.shipment !== null}
-                shipmentId={catalog.shipment?.id ?? null}
+    <main className="w-full">
+      <div className="bg-[var(--pacific-deep)] text-[var(--pacific-on-dark)]">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-6 sm:py-7">
+          <div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--pacific-on-dark)] sm:text-4xl">
+              Pescado fresco para retirar en {catalog.airport.city}
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/"
+              className="text-sm font-semibold text-[var(--pacific-on-dark)] underline underline-offset-4 transition-coastal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
+            >
+              Cambiar ciudad
+            </Link>
+            {catalog.shipment !== null && (
+              <CartLink
+                airportCode={catalog.airport.code}
+                shipmentId={catalog.shipment.id}
               />
-            </li>
-          ))}
-        </ul>
-      </section>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-5xl px-5 py-6 sm:px-6 sm:py-8">
+        <FlightCard city={catalog.airport.city} shipment={catalog.shipment} />
+
+        <section aria-labelledby="species-heading" className="mt-7">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2
+              id="species-heading"
+              className="font-display text-2xl font-bold tracking-tight text-[var(--pacific-deep)]"
+            >
+              Especies para tu pedido
+            </h2>
+            <p className="text-sm text-[var(--pacific-muted)]">
+              Precios por kilogramo · Descuento por volumen según total del pedido
+            </p>
+          </div>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+            {catalog.items.map((item) => (
+              <li key={item.slug} className="h-full">
+                <SpeciesCard
+                  item={item}
+                  orderable={catalog.shipment !== null}
+                  shipmentId={catalog.shipment?.id ?? null}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }
