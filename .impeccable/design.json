@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T03:24:00Z",
+  "title": "Design System: Pesca Artesanal Galápagos",
+  "extensions": {
+    "colorMeta": {
+      "pacific-deep": {
+        "role": "primary",
+        "displayName": "Pacific Deep",
+        "canonical": "#123e5e",
+        "tonalRamp": [
+          "#061623",
+          "#0b2a42",
+          "#123e5e",
+          "#1d5680",
+          "#3273a1",
+          "#5f97be",
+          "#a3c6de",
+          "#e5eff7"
+        ]
+      },
+      "pacific-abyss": {
+        "role": "primary",
+        "displayName": "Pacific Abyss",
+        "canonical": "#0b2a42",
+        "tonalRamp": [
+          "#04101a",
+          "#0b2a42",
+          "#123e5e",
+          "#20547a",
+          "#3a739c",
+          "#6c9bbf",
+          "#abc8de",
+          "#e6f0f7"
+        ]
+      },
+      "saffron": {
+        "role": "secondary",
+        "displayName": "Saffron Ochre",
+        "canonical": "#d9821e",
+        "tonalRamp": [
+          "#3d2104",
+          "#663809",
+          "#94520f",
+          "#c27014",
+          "#d9821e",
+          "#e8a048",
+          "#f4c98c",
+          "#fdf0dc"
+        ]
+      },
+      "surface-paper": {
+        "role": "neutral",
+        "displayName": "Salt Paper",
+        "canonical": "#faf5eb",
+        "tonalRamp": [
+          "#2e2922",
+          "#524a3f",
+          "#7a6f60",
+          "#a69986",
+          "#c8bda8",
+          "#e7dcc7",
+          "#f1e9d9",
+          "#faf5eb"
+        ]
+      },
+      "kelp": {
+        "role": "semantic",
+        "displayName": "Kelp Green",
+        "canonical": "#1b6b50",
+        "tonalRamp": [
+          "#09241b",
+          "#104936",
+          "#1b6b50",
+          "#298a69",
+          "#47a887",
+          "#7ac4aa",
+          "#b5e0d0",
+          "#e2f2eb"
+        ]
+      },
+      "vermilion": {
+        "role": "semantic",
+        "displayName": "Coastal Vermilion",
+        "canonical": "#b83a24",
+        "tonalRamp": [
+          "#3b1008",
+          "#661b0e",
+          "#8a2414",
+          "#b83a24",
+          "#d45a44",
+          "#e68877",
+          "#f4bdb3",
+          "#fceae6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Storefront hero H1 titles and brand wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Storefront section H2 headings and city names."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Admin page H1 and AdminCard section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, instructions, and form guidance."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, table headers, and button text."
+      },
+      "data-mono": {
+        "displayName": "Data Mono",
+        "purpose": "IATA codes, flight numbers, kg weights, USD prices, and timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px rgba(16, 36, 54, 0.06)",
+        "purpose": "Subtle grounding shadow on ivory cards."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 6px 18px rgba(16, 36, 54, 0.12)",
+        "purpose": "Gentle lift on interactive storefront airport cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-coastal",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "180ms color, border, and hover lift transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "375px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Storefront CTA Button",
+      "kind": "button",
+      "refersTo": "button-storefront",
+      "description": "Primary storefront action button in saffron ochre with high-contrast Pacific ink text.",
+      "html": "<button class=\"ds-btn-storefront\">Agregar al carrito</button>",
+      "css": ".ds-btn-storefront { background: #d9821e; color: #102436; border: none; border-radius: 2px; padding: 10px 14px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-storefront:hover { background: #c27014; } .ds-btn-storefront:focus-visible { outline: 2px solid #123e5e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Admin Primary Button",
+      "kind": "button",
+      "refersTo": "button-admin",
+      "description": "Primary operational submit action across /admin forms and list pages.",
+      "html": "<button class=\"ds-btn-admin\">Registrar desembarque</button>",
+      "css": ".ds-btn-admin { background: #123e5e; color: #faf5eb; border: none; border-radius: 2px; padding: 8px 16px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-admin:hover { background: #0b2a42; } .ds-btn-admin:focus-visible { outline: 2px solid #d9821e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Inline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Warm-sand secondary control for table actions and filters.",
+      "html": "<button class=\"ds-btn-secondary\">Filtrar</button>",
+      "css": ".ds-btn-secondary { background: #f1e9d9; color: #102436; border: 1px solid #c8bda8; border-radius: 2px; padding: 6px 12px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: #e7dcc7; } .ds-btn-secondary:focus-visible { outline: 2px solid #d9821e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Coastal Export Card",
+      "kind": "card",
+      "refersTo": "card-coastal",
+      "description": "Double-rule framed export label card for airport selection and flight manifests.",
+      "html": "<div class=\"ds-card-coastal\"><div class=\"ds-card-coastal-inner\"><span class=\"ds-iata\">UIO</span><div class=\"ds-city\">Quito</div><div class=\"ds-sub\">Aeropuerto Internacional Mariscal Sucre</div></div></div>",
+      "css": ".ds-card-coastal { border: 2px solid #123e5e; background: #fffdf8; padding: 4px; box-shadow: 0 1px 2px rgba(16, 36, 54, 0.06); } .ds-card-coastal-inner { border: 1px solid #c8bda8; padding: 20px; color: #102436; } .ds-iata { display: inline-block; background: #f1e9d9; border: 1px solid #c8bda8; padding: 2px 10px; font-family: monospace; font-weight: 600; color: #123e5e; } .ds-city { margin-top: 10px; font-size: 22px; font-weight: 700; } .ds-sub { margin-top: 4px; font-size: 14px; color: #455b6e; }"
+    },
+    {
+      "name": "Form Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "High-contrast white input control with warm sand border and saffron focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"1.5\" />",
+      "css": ".ds-input { background: #ffffff; color: #102436; border: 1px solid #c8bda8; border-radius: 2px; padding: 8px 12px; font-size: 14px; } .ds-input::placeholder { color: #455b6e; } .ds-input:focus-visible { outline: 2px solid #d9821e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Semantic Availability Stamp",
+      "kind": "chip",
+      "refersTo": "badge-available",
+      "description": "Full-bordered monospaced status stamp pairing color with explicit Spanish text.",
+      "html": "<span class=\"ds-badge-kelp\">Disponible: 200 kg</span>",
+      "css": ".ds-badge-kelp { display: inline-block; background: #e2f2eb; color: #104936; border: 1px solid #1b6b50; border-radius: 2px; padding: 4px 10px; font-family: monospace; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Etiqueta Costera",
+    "overview": "Pesca Artesanal Galápagos takes its visual grammar from classic Ecuadorian coastal tin lithography and cooperative air-cargo export labels. Deep Pacific cobalt anchors the opening bands and cooperative header, warm salt-paper grounds every reading and shopping surface, and saffron-ochre marks the active storefront calls to action and irreversible flight cutoff deadlines. The result feels unmistakably maritime, warm, and honest — built for Ecuadorian families ordering fresh fish by the kilogram on a phone and for cooperative staff running daily landings, flights, species, orders, and VAT rates.",
+    "keyCharacteristics": [
+      "Committed full-width Pacific cobalt structural bands paired with warm salt-paper and ivory workspaces.",
+      "Double-rule export-label framing on primary storefront cards and flight manifests, tapering to crisp single-border restraint across Admin Operate surfaces.",
+      "High-contrast saffron-ochre storefront actions always paired with deep Pacific ink text (never white-on-orange).",
+      "Monospaced tabular numerals reserved strictly for IATA codes, flight numbers, kilograms, USD prices, and Ecuador timestamps."
+    ],
+    "rules": [
+      {
+        "name": "The Daylight Paper Rule",
+        "body": "The application commits to color-scheme: light and warm coastal paper (#faf5eb) everywhere; never introduce prefers-color-scheme: dark overrides that invert body text without inverting card surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Ink on Saffron Rule",
+        "body": "Saffron Ochre (#d9821e) and Saffron Hover (#c27014) always pair with Pacific Ink (#102436) text to exceed 5.5:1 contrast; never set white text over saffron.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Neutral Rule",
+        "body": "Secondary copy and borders are always tinted from Pacific cobalt (#455b6e) or warm sand (#c8bda8), never flat Tailwind gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Operate Restraint Rule",
+        "body": "Bricolage Grotesque stays on Storefront brand/display surfaces; Admin Panel headings, labels, buttons, and data tables stay exclusively in Source Sans 3 + JetBrains Mono so daily operational work remains calm and fast to scan.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use semantic CSS variables from src/app/globals.css (--pacific-deep, --surface-paper, --surface-card, --saffron, --kelp-*, --vermilion-*) so Storefront and Admin stay locked to one palette.",
+      "Do pair every status color with explicit Spanish text and a full border (never color-only indicators).",
+      "Do apply font-mono tabular-nums to all kilogram weights, USD prices, percentages, IATA codes, flight codes, and Ecuador timestamps.",
+      "Do preserve Bricolage Grotesque for Storefront display headings and Source Sans 3 for all Admin Operate UI controls and tables."
+    ],
+    "donts": [
+      "Don't reintroduce @media (prefers-color-scheme: dark) overrides or stock Arial body font rules into globals.css.",
+      "Don't place white text on #d9821e saffron buttons; always use #102436 Pacific Ink.",
+      "Don't add eyebrow/kicker labels above headings, one-sided colored bars on rounded boxes, or nested card wrappers.",
+      "Don't duplicate section navigation links (Desembarques, Vuelos, Especies, Pedidos, IVA) inside AdminShell (they live on /admin dashboard cards)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "13d93698f2ae248bef57866b9d77f2a6b20cc6bfa42984aad9e9117ea0e9cbd4"
+  }
+}

@@ -1,116 +1,121 @@
 # Pesca Artesanal Galápagos
 
-Ecommerce for fresh artisanal fish from Galápagos, sold per kilogram with
-pickup at the destination airports (Quito, Guayaquil, Cuenca). Supply is
-driven by fishing landings and flights rather than fixed inventory, so pricing,
-seasons, and order windows live in a pure, test-driven domain module.
+Full-stack Next.js 16 ecommerce for fresh artisanal fish from a Galápagos fishing cooperative, sold per kilogram (`.` decimal standard) with pickup at destination airports in **Quito (`UIO`)**, **Guayaquil (`GYE`)**, and **Cuenca (`CUE`)**. Supply is landing- and flight-driven rather than warehouse inventory, with pure TDD domain rules and a full cooperative admin panel.
 
-## Stack
+## Current state & roadmap
 
-- Next.js 16 (App Router) + TypeScript
-- Tailwind CSS 4
-- Vitest
-- pnpm (Node 24)
+| Milestone | Status | PRs | Spec & evidence |
+| --- | --- | --- | --- |
+| **1. Platform foundation** (schema, pure domain rules: money, weight, volume pricing, VAT, seasons, flights, lots) | Merged on `main` | #1 – #3 | [`odd/tasks/platform-foundation.md`](odd/tasks/platform-foundation.md) |
+| **2. Storefront** (fresh catch showcase, city catalog, per-flight localStorage cart, server-priced summary, E2E + axe) | Merged on `main` | #4 – #6 | [`odd/tasks/storefront.md`](odd/tasks/storefront.md) |
+| **3. Admin panel** (shared-password auth, landings/lots, flights/shipments, species/tiers/seasons, per-flight orders) | Merged on `main` | #7 – #9 | [`odd/tasks/admin-panel.md`](odd/tasks/admin-panel.md) |
+| **4. Editable IVA rates** (append-only effective-dated `STANDARD` / `ZERO_RATED` rates in `/admin/tax`) | Merged on `main` | #10 | [`odd/tasks/tax-rates.md`](odd/tasks/tax-rates.md) |
+| **5. Visual redesign & traceability** (*Etiqueta Costera* design system, product-first Storefront, Admin Operate UI) | Active branch (`feat/design-redesign`) | Pending PR | [`PRODUCT.md`](PRODUCT.md) · [`DESIGN.md`](DESIGN.md) |
+| **6. Checkout & payment gateway** (Payphone vs Kushki, atomic lot reservation, order lifecycle in domain) | Next up | — | Payment gateway & accountant VAT (15% vs 0%) pending confirmation |
 
-## Prerequisites
+## Quick path (run locally in 2 minutes)
 
-- Node 24
-- pnpm 10
-- Docker (for the local PostgreSQL database)
+Prerequisites: **Node 24**, **pnpm 10**, and **Docker Desktop** (for PostgreSQL 17 on host port `5433`).
+
+1. Install dependencies and copy local environment variables:
+   ```sh
+   pnpm install
+   cp .env.example .env
+   ```
+2. Start PostgreSQL 17:
+   ```sh
+   pnpm db:up
+   ```
+3. Apply migrations, base seed (airports, global tiers, VAT rates), and local demo data (relative-dated flights, lots, species, and sample orders):
+   ```sh
+   pnpm db:deploy
+   pnpm db:seed
+   pnpm db:seed:demo
+   ```
+4. Start the dev server:
+   ```sh
+   pnpm dev
+   ```
+5. Open the app:
+   - **Storefront home:** <http://localhost:3000> (live fresh catch showcase + city selector)
+   - **City catalog (example Quito):** <http://localhost:3000/uio>
+   - **Cooperative admin panel:** <http://localhost:3000/admin> (use `ADMIN_PASSWORD` from `.env`, or click **Panel cooperativa** in the footer)
+
+## App routes & user flows
+
+### Storefront (customers)
+
+| Route | Purpose | Entry file |
+| --- | --- | --- |
+| `/` | Fresh catch showcase with live prices/kg + Quito / Guayaquil / Cuenca selector | `src/app/page.tsx` |
+| `/[airport]` | Selected city's next open flight strip + orderable species cards + add-to-cart | `src/app/[airport]/page.tsx` |
+| `/[airport]/carrito` | Per-flight cart with server-authoritative totals (volume discount + IVA); payment button intentionally disabled until checkout ships | `src/app/[airport]/carrito/page.tsx` |
+
+### Admin panel (cooperative staff)
+
+| Route | Purpose | Entry file |
+| --- | --- | --- |
+| `/admin/login` | Shared-password login setting signed `HttpOnly` `admin_session` cookie | `src/app/admin/login/page.tsx` |
+| `/admin` | Dashboard linking all 5 operational sections | `src/app/admin/(panel)/page.tsx` |
+| `/admin/lots` · `/admin/lots/new` | Register incoming fish landings (lots) and close exhausted lots | `src/app/admin/(panel)/lots/page.tsx` |
+| `/admin/shipments` · `/admin/shipments/new` | Schedule per-airport flights and order/pickup windows, or close flights | `src/app/admin/(panel)/shipments/page.tsx` |
+| `/admin/species` · `/new` · `/[slug]` | Manage species prices/kg, minimums/steps, custom discount tiers, and seasons | `src/app/admin/(panel)/species/page.tsx` |
+| `/admin/orders` | Inspect per-flight orders (locked lines/totals + pickup code) and mark paid/cancelled | `src/app/admin/(panel)/orders/page.tsx` |
+| `/admin/tax` | View in-force & scheduled IVA rates and append new effective-dated rates | `src/app/admin/(panel)/tax/page.tsx` |
+
+## Repository & architecture map
+
+| Folder / file | Responsibility |
+| --- | --- |
+| `src/domain/` | **Pure TypeScript business rules** (zero framework/DB imports): `money.ts` (USD cents), `weight.ts` (grams, `.` decimals), `pricing.ts`, `tax.ts`, `season.ts`, `shipment.ts`, `lot.ts` |
+| `src/server/` | Server-only Prisma queries & pure mappers: storefront catalog/cart quoting (`catalog.ts`, `cart.ts`, `cart-quote.ts`) and admin services (`admin-*.ts`) |
+| `src/lib/` | Database client (`db.ts`), HMAC session auth (`admin-auth.ts`), formatting (`format.ts`), client cart logic (`cart.ts`), and pure admin form validators (`admin-*.ts`) |
+| `src/app/` | Next.js 16 App Router pages, Server Actions, global tokens (`globals.css`), and root chrome (`layout.tsx`) |
+| `src/components/` | Presentational & client UI components for Storefront (`FlightCard`, `SpeciesCard`, `cart/*`) and Admin (`admin/*`) |
+| `src/middleware.ts` | Fast auth redirect gate for `/admin/**` (paired with server-side session checks in layout & every Server Action) |
+| `prisma/` | PostgreSQL schema (`schema.prisma`), SQL migrations with CHECK constraints, base seed (`seed.ts`), and dev-only demo seed (`seed-demo.ts`) |
+| `e2e/` | Playwright Chromium E2E specs (65 tests covering storefront, cart, keyboard journey, admin CRUD, 375px responsiveness, and `@axe-core/playwright` a11y) |
+| `PRODUCT.md` & `DESIGN.md` | Confirmed product truth and the **Etiqueta Costera** design system tokens, typography, and component rules |
+| `odd/tasks/` | Historical feature specifications, architectural decisions, commit logs, and verification evidence |
 
 ## Commands
 
 ```sh
-pnpm install
-pnpm dev        # start the dev server
-pnpm lint       # eslint
-pnpm typecheck  # tsc --noEmit
-pnpm test       # vitest run
-pnpm build      # production build
+pnpm dev            # start Next.js dev server on :3000
+pnpm lint           # eslint .
+pnpm typecheck      # tsc --noEmit
+pnpm test           # vitest run (431 unit tests)
+pnpm build          # production Next.js build
+pnpm test:e2e       # playwright test (65 E2E + axe tests on :3100)
+pnpm db:up          # start PostgreSQL 17 container (host port 5433)
+pnpm db:down        # stop PostgreSQL container
+pnpm db:migrate     # create/apply migrations (prisma migrate dev)
+pnpm db:deploy      # apply existing migrations (prisma migrate deploy)
+pnpm db:seed        # idempotent base seed (airports, global tiers, IVA)
+pnpm db:seed:demo   # dev-only demo seed (refuses production / non-localhost DB)
+pnpm db:studio      # open Prisma Studio
 ```
 
-## Database
+## Admin authentication & environment variables
 
-PostgreSQL runs locally via Docker Compose (host port 5433) and is accessed
-through Prisma.
+The panel uses **one shared password** for the cooperative (real user accounts arrive with customer accounts). Logging in sets an HMAC-SHA256 signed `HttpOnly` cookie (`admin_session`, 12-hour TTL).
 
-```sh
-cp .env.example .env  # local dev credentials (gitignored)
-pnpm db:up            # start the postgres container
-pnpm db:migrate       # create/apply migrations (prisma migrate dev)
-pnpm db:seed          # seed airports, placeholder discount tiers and VAT rates
-pnpm db:studio        # browse data with Prisma Studio
-```
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | PostgreSQL connection string (`localhost:5433` via `docker-compose.yml`). |
+| `ADMIN_PASSWORD` | yes | Password entered on `/admin/login`. |
+| `AUTH_SECRET` | yes | Random secret signing `admin_session` (generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`). |
 
-`.env.example` documents the expected environment variables. The generated
-Prisma client lives in `src/generated/` (gitignored) and is built by the
-`postinstall` script.
-
-### Demo data (local only)
-
-`prisma/seed-demo.ts` adds dev-only species, seasons, lots and shipments with
-dates relative to "now", so the storefront always has an open flight. It
-refuses to run against a non-local database or in production and only touches
-rows marked `DEMO-`.
-
-```sh
-pnpm db:seed        # base seed first (airports, tiers, tax rates)
-pnpm db:seed:demo   # demo species, lots and flights (idempotent)
-```
-
-## Admin panel
-
-The cooperative operates the marketplace from `/admin`: landings (lots),
-flights (shipments), species with prices and discount tiers, and the orders of
-each flight. This first version ships authentication and the panel shell; the
-sections are enabled as they land.
-
-The panel uses **one shared password** for the whole cooperative, not user
-accounts: a real account model arrives later with the customer accounts
-feature. Logging in sets a signed, HttpOnly session cookie (`admin_session`,
-12 hours); `/admin/**` is protected by middleware and by a session check in
-the admin layout, so a stale or forged cookie never reaches a page.
-
-### Environment variables
-
-| Variable         | Required | Purpose                                                       |
-| ---------------- | -------- | ------------------------------------------------------------- |
-| `ADMIN_PASSWORD` | yes      | Password typed on `/admin/login`.                             |
-| `AUTH_SECRET`    | yes      | Key that signs the session cookie (HMAC-SHA256).              |
-
-Both are documented in `.env.example`. Use a long random value for
-`AUTH_SECRET`, for example:
-
-```sh
-node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-```
-
-With `AUTH_SECRET` missing the panel renders a configuration error instead of
-signing sessions; with `ADMIN_PASSWORD` missing every login fails with the
-usual "Contraseña incorrecta." message (the server logs the real reason).
-
-### Using it locally
-
-```sh
-pnpm dev      # with ADMIN_PASSWORD and AUTH_SECRET in .env
-```
-
-Open <http://localhost:3000/admin>, log in with `ADMIN_PASSWORD`, and use
-**Salir** to close the session. The password is single and shared for now:
-changing `ADMIN_PASSWORD` only affects new logins.
+Missing `AUTH_SECRET` renders a configuration notice on `/admin`; missing `ADMIN_PASSWORD` rejects login attempts with the generic `"Contraseña incorrecta."` message.
 
 ## E2E tests
 
-End-to-end tests run with Playwright (Chromium only) against a production
-build of the app, using the local, demo-seeded database.
+Playwright runs serially (`workers: 1`, Chromium) against a production build on port `3100` (`pnpm start --port 3100`), so it does not clash with `pnpm dev` on port `3000`.
 
 ```sh
 pnpm exec playwright install chromium  # one-time browser install
-pnpm test:e2e                          # requires db:up + migrations + demo seed
+pnpm db:seed && pnpm db:seed:demo      # ensure fresh relative-dated flights
+pnpm test:e2e
 ```
 
-The Playwright server starts on port 3100 (`pnpm start --port 3100`), so it
-does not clash with a running `pnpm dev`. It receives `ADMIN_PASSWORD` and
-`AUTH_SECRET` from `playwright.config.ts` (defaults: `admin-demo-password` and
-`admin-demo-secret`), and the admin specs log in with those same values; export
-your own variables to override both at once.
+Default E2E credentials (`admin-demo-password` / `admin-demo-secret`) are configured in `playwright.config.ts` and can be overridden via environment variables.
