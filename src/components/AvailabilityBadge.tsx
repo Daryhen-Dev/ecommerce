@@ -6,9 +6,12 @@ import { formatKilograms } from "@/domain/weight";
 
 // Text is always present: the badge never relies on color alone.
 const BADGE_STYLES: Record<SpeciesAvailability["state"], string> = {
-  AVAILABLE: "border-green-700 bg-green-100 text-green-950",
-  SOLD_OUT: "border-red-700 bg-red-100 text-red-950",
-  OUT_OF_SEASON: "border-amber-700 bg-amber-100 text-amber-950",
+  AVAILABLE:
+    "border-[var(--kelp-border)] bg-[var(--kelp-soft)] text-[var(--kelp-text)]",
+  SOLD_OUT:
+    "border-[var(--vermilion-border)] bg-[var(--vermilion-soft)] text-[var(--vermilion-text)]",
+  OUT_OF_SEASON:
+    "border-[var(--saffron-border)] bg-[var(--saffron-soft)] text-[var(--saffron-text)]",
 };
 
 /**
@@ -37,7 +40,7 @@ export default function AvailabilityBadge({
   }
   return (
     <p
-      className={`inline-block w-fit rounded border px-2 py-1 text-sm font-medium ${BADGE_STYLES[availability.state]}`}
+      className={`inline-block w-fit rounded-sm border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums ${BADGE_STYLES[availability.state]}`}
     >
       {text}
     </p>
