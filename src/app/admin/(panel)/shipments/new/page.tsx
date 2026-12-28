@@ -24,12 +24,17 @@ export default async function NewShipmentPage() {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">Nuevo vuelo</h1>
-        <Link href="/admin/shipments" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          Nuevo vuelo
+        </h1>
+        <Link
+          href="/admin/shipments"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Volver a vuelos
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         Las fechas vienen propuestas con los horarios habituales: cierre dos
         días antes a las 18:00, salida 14 horas después, llegada 2 horas
         después de la salida y retiro de 3 horas desde la llegada. Ajústalas si
@@ -39,7 +44,7 @@ export default async function NewShipmentPage() {
       <div className="mt-8">
         <AdminCard>
           {airports.length === 0 ? (
-            <p className="text-neutral-700">
+            <p className="text-[var(--pacific-muted)]">
               No hay aeropuertos activos para programar un vuelo.
             </p>
           ) : (

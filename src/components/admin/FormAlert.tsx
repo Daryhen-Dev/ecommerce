@@ -10,9 +10,9 @@ export default function FormAlert({ message }: { message?: string | null }) {
   return (
     <div
       role="alert"
-      className="flex items-start gap-2 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+      className="flex items-start gap-2.5 rounded-sm border border-[var(--vermilion-border)] bg-[var(--vermilion-soft)] px-4 py-3 text-sm font-medium text-[var(--vermilion-text)]"
     >
-      <span aria-hidden="true" className="font-bold">
+      <span aria-hidden="true" className="font-mono font-bold">
         !
       </span>
       <p>{message}</p>

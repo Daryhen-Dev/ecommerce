@@ -29,10 +29,10 @@ function LotStatusBadge({ status }: { status: "OPEN" | "CLOSED" }) {
   const open = status === "OPEN";
   return (
     <span
-      className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${
+      className={`inline-block rounded-sm border px-2 py-0.5 font-mono text-xs font-semibold ${
         open
-          ? "border-green-700 bg-green-100 text-green-950"
-          : "border-neutral-500 bg-neutral-100 text-neutral-800"
+          ? "border-[var(--kelp-border)] bg-[var(--kelp-soft)] text-[var(--kelp-text)]"
+          : "border-[var(--border-rule)] bg-[var(--surface-sand)] text-[var(--pacific-muted)]"
       }`}
     >
       {open ? "Abierto" : "Cerrado"}
@@ -52,18 +52,23 @@ export default async function AdminLotsPage({ searchParams }: LotsPageProps) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-3xl font-bold sm:text-4xl">Desembarques</h1>
-        <Link href="/admin" className="font-medium underline underline-offset-4">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--pacific-deep)]">
+          Desembarques
+        </h1>
+        <Link
+          href="/admin"
+          className="text-sm font-semibold text-[var(--pacific-deep)] underline underline-offset-4 hover:text-[var(--pacific-abyss)]"
+        >
           Panel
         </Link>
       </div>
-      <p className="mt-3 max-w-2xl text-neutral-700">
+      <p className="mt-2 max-w-2xl text-[var(--pacific-muted)]">
         Cada desembarque es un lote de una especie. Mientras está abierto, sus
         kilos disponibles se venden en la tienda; al cerrarlo deja de venderse
         y conserva los kilos ya reservados.
       </p>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm font-medium text-green-800">
+      <p role="status" aria-live="polite" className="mt-4 text-sm font-semibold text-[var(--kelp-text)]">
         {created === "1" ? "Desembarque registrado." : ""}
       </p>
 
@@ -102,7 +107,7 @@ export default async function AdminLotsPage({ searchParams }: LotsPageProps) {
 
         <Link
           href="/admin/lots/new"
-          className="rounded-md bg-neutral-900 px-4 py-2 font-medium text-white hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="rounded-sm bg-[var(--pacific-deep)] px-4 py-2 text-sm font-semibold text-[var(--pacific-on-dark)] transition-coastal hover:bg-[var(--pacific-abyss)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--saffron)]"
         >
           Registrar desembarque
         </Link>
@@ -121,46 +126,46 @@ export default async function AdminLotsPage({ searchParams }: LotsPageProps) {
                   Desembarques registrados, del más reciente al más antiguo.
                 </caption>
                 <thead>
-                  <tr className="border-b border-neutral-300">
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                  <tr className="border-b border-[var(--border-rule)] bg-[var(--surface-sand)] text-xs font-semibold uppercase tracking-wide text-[var(--pacific-ink)]">
+                    <th scope="col" className="px-3 py-2.5">
                       Especie
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Desembarque
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Total
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Reservado
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Disponible
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Estado
                     </th>
-                    <th scope="col" className="py-2 pr-3 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Comentario
                     </th>
-                    <th scope="col" className="py-2 font-semibold">
+                    <th scope="col" className="px-3 py-2.5">
                       Acción
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {lots.map((lot) => (
-                    <tr key={lot.id} className="border-b border-neutral-200 align-top">
-                      <td className="py-3 pr-3">{lot.speciesName}</td>
-                      <td className="py-3 pr-3">{formatEcuadorDateTime(lot.landedAt)}</td>
-                      <td className="py-3 pr-3">{formatWeightLabel(lot.totalGrams)}</td>
-                      <td className="py-3 pr-3">{formatWeightLabel(lot.reservedGrams)}</td>
-                      <td className="py-3 pr-3">{formatWeightLabel(lot.availableGrams)}</td>
-                      <td className="py-3 pr-3">
+                    <tr key={lot.id} className="border-b border-[var(--border-subtle)] align-top last:border-b-0">
+                      <td className="px-3 py-3 font-medium text-[var(--pacific-ink)]">{lot.speciesName}</td>
+                      <td className="px-3 py-3 font-mono text-xs tabular-nums text-[var(--pacific-muted)]">{formatEcuadorDateTime(lot.landedAt)}</td>
+                      <td className="px-3 py-3 font-mono tabular-nums">{formatWeightLabel(lot.totalGrams)}</td>
+                      <td className="px-3 py-3 font-mono tabular-nums text-[var(--pacific-muted)]">{formatWeightLabel(lot.reservedGrams)}</td>
+                      <td className="px-3 py-3 font-mono font-semibold tabular-nums text-[var(--pacific-deep)]">{formatWeightLabel(lot.availableGrams)}</td>
+                      <td className="px-3 py-3">
                         <LotStatusBadge status={lot.status} />
                       </td>
-                      <td className="py-3 pr-3 text-neutral-700">{lot.notes ?? "—"}</td>
-                      <td className="py-3">
+                      <td className="px-3 py-3 text-[var(--pacific-muted)]">{lot.notes ?? "—"}</td>
+                      <td className="px-3 py-3">
                         {lot.status === "OPEN" ? (
                           <form action={closeLotAction}>
                             <input type="hidden" name="id" value={lot.id} />
@@ -169,7 +174,7 @@ export default async function AdminLotsPage({ searchParams }: LotsPageProps) {
                             </button>
                           </form>
                         ) : (
-                          <span className="text-neutral-500">—</span>
+                          <span className="text-[var(--pacific-muted)]">—</span>
                         )}
                       </td>
                     </tr>
@@ -181,7 +186,7 @@ export default async function AdminLotsPage({ searchParams }: LotsPageProps) {
         </AdminCard>
       </div>
 
-      <p className="mt-4 text-sm text-neutral-600">
+      <p className="mt-4 text-sm text-[var(--pacific-muted)]">
         Se muestran los últimos 50 desembarques. Los kilos reservados solo
         cambian por pedidos: el panel no los edita.
       </p>
